@@ -1,23 +1,43 @@
 const mongoose = require('mongoose');
 
 const farmerSchema = new mongoose.Schema({
-  farmerID: {
-    type: String,
-    required: true,
-    unique: true,
+  email: { 
+    type: String, 
+    required: [true, 'Email is required'], 
+    unique: true, 
+    lowercase: true, 
+    trim: true 
   },
-  name: {
-    type: String,
-    required: true,
+  password: { 
+    type: String, 
+    required: [true, 'Password is required'], 
+    minlength: [6, 'Password must be at least 6 characters'] 
   },
-  location: {
-    type: String,
-    required: true,
+  name: { 
+    type: String, 
+    trim: true 
   },
-  contactInfo: {
-    type: String,
-    required: true,
+  farmName: { 
+    type: String, 
+    trim: true 
   },
+  farmerID: { 
+    type: String, 
+    unique: true, 
+    sparse: true 
+  },
+  location: { 
+    type: String, 
+    trim: true 
+  },
+  contactInfo: { 
+    type: String, 
+    trim: true 
+  },
+  createdAt: { 
+    type: Date, 
+    default: Date.now 
+  }
 });
 
 module.exports = mongoose.model('Farmer', farmerSchema);

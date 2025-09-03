@@ -1,38 +1,28 @@
-const express = require("express"); // Change to CommonJS import
-const dotEnv = require("dotenv"); // Change to CommonJS import
-const mongoose = require("mongoose"); // Change to CommonJS import
-const signupRoutes = require("./routes/signupRouter"); // Remove .js extension
-const bodyParser = require("body-parser"); // Change to CommonJS import
-const cors =require("cors");
-const productRoutes = require('./routes/productRouter');
-const customerRoutes = require('./routes/customerroutes');
-const farmerRoutes=require('./routes/farmerroutes');
+const express = require('express');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+const cors = require('cors');
+const authRoutes = require('./routes/auth');
+
+dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
 
-dotEnv.config();
+// Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-     console.log("MongoDB connected successfully");
-  })
-  .catch((error) => {
-    console.log(`${error}`);
-  });
+// Connect to MongoDB
+mongoose.connect(process.env.MONGO_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+  .then(() => console.log('MongoDB connected'))
+  .catch((err) => console.error('MongoDB connection error:', err));
 
-app.use('/signups', signupRoutes);
-app.use('/products', productRoutes);
-app.use('/api/customers', customerRoutes);
-app.use('/api/farmers', farmerRoutes);
+// Routes
+app.use('/signups', authRoutes);
 
-
-
-
-
-
-app.listen(PORT, () => {
-  console.log(`Server started and running on port ${PORT}`);
-});
+// Start server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
